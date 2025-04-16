@@ -29,8 +29,6 @@ public class EditeurImage extends JFrame{
         this.add(centrePane,BorderLayout.CENTER);
 
 
-
-
         this.setVisible(true);
         this.pack();
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -42,7 +40,6 @@ public class EditeurImage extends JFrame{
     public static void main(String []args){
         SwingUtilities.invokeLater(
             new Runnable() {
-
                 @Override
                 public void run() {
                     new EditeurImage();
