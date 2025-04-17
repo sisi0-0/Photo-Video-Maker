@@ -1,18 +1,19 @@
-package src;
-
+package Editeur.io;
 import java.awt.event.*;
 import java.io.File;
 
 import javax.swing.JFileChooser;
-import javax.swing.JFrame;
+import javax.swing.JScrollPane;
 import javax.swing.filechooser.FileFilter;
+import Editeur.EditeurImage;
+import Editeur.Painting.*;
 
 
-public class Auditeur implements ActionListener {
+public class ChargerFile implements ActionListener {
 
-    private JFrame frame;
+    private EditeurImage frame;
 
-    public Auditeur(JFrame frame) {
+    public ChargerFile(EditeurImage frame) {
         this.frame = frame;
 
     }
@@ -38,17 +39,14 @@ public class Auditeur implements ActionListener {
         fc.setMultiSelectionEnabled(true);
         fc.setFileFilter(new MonFiltre());
         int res;
-        if (e.getActionCommand().equals("Ouvrir image(s)")) {
-            res = fc.showOpenDialog(frame);
-
-        } else {
-            res = 0;
-        }
+        
+        res = fc.showOpenDialog(frame);
 
         if (res == JFileChooser.APPROVE_OPTION) {
-            System.out.println("File selected :");
+            
             for (File i : fc.getSelectedFiles()) {
-                System.out.println(i);
+                if(i.exists()) frame.addTab( new JScrollPane(new DrawPane(frame, i)),i.getName());
+                
             }
 
         }
