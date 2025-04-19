@@ -31,7 +31,7 @@
                     <archive>
                         <manifest>
                             <addClasspath>true</addClasspath>
-                            <mainClass>Editeur.EditeurImage</mainClass>
+                            <mainClass>EditeurImage.EditeurImage</mainClass>
                         </manifest>
                     </archive>
                 </configuration>
