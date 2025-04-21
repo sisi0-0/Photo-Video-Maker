@@ -1,6 +1,6 @@
 package EditeurScenario;
 
-import java.awt.*;
+import java.awt.Dimension;
 import java.awt.event.*;
 import java.awt.image.BufferedImage;
 import java.io.*;
@@ -10,9 +10,9 @@ import java.util.*;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 
-import EditeurImage.EditeurImage;
-import io.*;
-import io.ChargerFile.MonFiltre;
+import io.ResizeImage;
+import io.ChargerFile.FiltreImage;
+import io.FactoryImageIcon;
 
 
 
@@ -22,6 +22,8 @@ public class EditeurScenario extends JFrame implements MouseListener,ActionListe
 	private JListPane listpane;
 	private ImageViewer viewer;
 	private HashMap<ImageIcon,ImageData>listeImage=new HashMap<>();
+	private HashMap<String, ImageIcon> listicon=new HashMap<>(); 
+	public static final Dimension imageDimension=new Dimension(1280,720);
 	public EditeurScenario(String name) {
 		projectname=name;
 		viewer=new ImageViewer(this);
@@ -121,7 +123,7 @@ public class EditeurScenario extends JFrame implements MouseListener,ActionListe
 	public void actionPerformed(ActionEvent e) {
 		JFileChooser fc = new JFileChooser();
         fc.setMultiSelectionEnabled(true);
-        fc.setFileFilter(new MonFiltre());
+        fc.setFileFilter(new FiltreImage());
         int res;
         
         res = fc.showOpenDialog(this);
@@ -129,18 +131,20 @@ public class EditeurScenario extends JFrame implements MouseListener,ActionListe
         if (res == JFileChooser.APPROVE_OPTION) {
         	for(File i:fc.getSelectedFiles()) {
         		if(i.exists()) {
-        			
-        			ImageIcon imageicon=new ImageIcon(ResizeImage.resizeImageToBufferedImageOnWhiteBG(FactoryImageIcon.createImageIcon(i),200,100));
+        			ImageIcon imageicon=null;
         			BufferedImage imageviewer=null;
-        			try {
-						imageviewer=ImageIO.read(i);
-					} catch (IOException e1) {
-						e1.printStackTrace();
-					}
-        			ImageData data=new ImageData(imageviewer,i.getName());
+        			ImageData data;
+        			if(listicon.containsKey(i.getName())) {
+        				imageicon=listicon.get(i.getName());
+        				data=listeImage.get(imageicon);
+        			}else {
+           			 	imageicon=new ImageIcon(ResizeImage.resizeImageToBufferedImageOnWhiteBG(FactoryImageIcon.createImageIcon(i),200,100));
+           			 	imageviewer=ResizeImage.resizeImageToBufferedImageOnWhiteBG(FactoryImageIcon.createImageIcon(i),(int)imageDimension.getWidth(),(int)imageDimension.getHeight());
+           			 	data=new ImageData(imageviewer,i.getName());
+           			 	listeImage.put(imageicon, data);	
+        				
+        			}
         			
-        			
-        			listeImage.put(imageicon,data);
         			viewer.setImageData(data);
         			listpane.addImageIcon(imageicon);
         			

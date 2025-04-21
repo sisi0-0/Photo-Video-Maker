@@ -1,7 +1,6 @@
 package io;
 
-import java.awt.Dimension;
-import java.awt.Image;
+
 import java.io.File;
 import java.net.URL;
 import java.util.*;
@@ -43,7 +42,7 @@ public class FactoryImageIcon{
      * @param pathname The resource's pathname.
      * @return The corresponding ImageIcon, or null if the resource is not found.
      */
-	public static ImageIcon createImageIcon(String pathname) {
+	public static ImageIcon createImageIconFromRessource(String pathname) {
 		if(listimage.containsKey(pathname)) return listimage.get(pathname);
 	    URL url = FactoryImageIcon.class.getClassLoader().getResource(pathname);
 	    if (url != null) {

@@ -87,6 +87,7 @@ public class ImageViewer extends JPanel {
 		panel.add(label);
 		panel.add(height);
 		panel.add(resize);
+		
 		return panel;
 		
 	}
@@ -111,7 +112,6 @@ public class ImageViewer extends JPanel {
 
 			@Override
 			public void insertUpdate(DocumentEvent e) {
-				//System.out.println("insert");
 				data.setTime(Integer.parseInt(time.getText()));
 
 			}
@@ -128,6 +128,7 @@ public class ImageViewer extends JPanel {
 		panel.add(timelabel);
 		
 		panel.add(time);
+		this.setPreferredSize(EditeurScenario.imageDimension);
 		return panel;
 		
 	}
@@ -137,6 +138,7 @@ public class ImageViewer extends JPanel {
 		SpringLayout sp=new SpringLayout();
 		this.setLayout(sp);
 		JPanel sizepane=sizePane();
+		sizepane.setVisible(false);
 		JPanel timepane=timePanel();
 		sp.putConstraint(SpringLayout.WEST, sizepane, 10, SpringLayout.WEST, this);
 		sp.putConstraint(SpringLayout.WEST, timepane,10 , SpringLayout.WEST, this);

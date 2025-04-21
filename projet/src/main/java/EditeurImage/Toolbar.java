@@ -4,20 +4,12 @@ package EditeurImage;
 import java.util.HashMap;
 import java.util.List;
 
-import javax.swing.BoxLayout;
-import javax.swing.ButtonGroup;
-import javax.swing.JButton;
-import javax.swing.JComponent;
-import javax.swing.JFrame;
-import javax.swing.JPanel;
-import javax.swing.JRadioButton;
-import javax.swing.JSlider;
-import javax.swing.JToolBar;
+import javax.swing.*;
+
 import javax.swing.colorchooser.ColorSelectionModel;
 
 import EditeurImage.Painting.DrawPane;
-import io.ColorChooser;
-import io.FactoryImageIcon;
+import io.*;
 
 public class Toolbar extends JPanel{
 	private JToolBar bar=new JToolBar();
@@ -37,7 +29,6 @@ public class Toolbar extends JPanel{
 			
 			
 	);
-	private JComponent[] comps= new JComponent[4];
 	
 	
 	
@@ -95,7 +86,7 @@ public class Toolbar extends JPanel{
 	private void initToobar() {
 		
 		for(ToolConfig t:path) {
-			JButton button=new JButton(FactoryImageIcon.createImageIcon(t.iconPath));
+			JButton button=new JButton(FactoryImageIcon.createImageIconFromRessource(t.iconPath));
 			
             if(t.name.equals("couleurChooser")) {
             	button.addActionListener((new ColorChooser(e ->

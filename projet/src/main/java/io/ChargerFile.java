@@ -24,7 +24,7 @@ public class ChargerFile  {
      
     }
 
-    public static class MonFiltre extends FileFilter {
+    public static class FiltreImage extends FileFilter {
 
         @Override
         public boolean accept(File f) {
@@ -39,6 +39,34 @@ public class ChargerFile  {
         }
     }
     
+    public static class FiltreText extends FileFilter {
+
+        @Override
+        public boolean accept(File f) {
+            return f.isDirectory() || f.getName().endsWith(".peg")
+                    || f.getName().endsWith(".png") || f.getName().endsWith(".gif") ||
+                    f.getName().endsWith(".bmp") || f.getName().endsWith(".wbmp");
+        }
+
+        @Override
+        public String getDescription() {
+            return "files extension :peg, png, gif,bmp, wbmp";
+        }
+    }
+    
+    public static class FiltreDirectory extends FileFilter{
+    	@Override
+        public boolean accept(File f) {
+            return f.isDirectory();
+        }
+
+        @Override
+        public String getDescription() {
+            return "directory";
+        }
+    	
+    }
+    
     
     
     
@@ -51,7 +79,7 @@ public class ChargerFile  {
     			
     		        JFileChooser fc = new JFileChooser();
     		        fc.setMultiSelectionEnabled(true);
-    		        fc.setFileFilter(new MonFiltre());
+    		        fc.setFileFilter(new FiltreImage());
     		        int res;
     		        
     		        res = fc.showOpenDialog(frame);

@@ -1,24 +1,13 @@
 package EditeurScenario;
 
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.Graphics2D;
-import java.awt.Image;
-import java.awt.RenderingHints;
+
+import java.awt.*;
 import java.awt.datatransfer.DataFlavor;
 import java.awt.datatransfer.Transferable;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
-import java.awt.image.BufferedImage;
-import java.io.File;
 
 import javax.swing.*;
 
-import io.ChargerFile.MonFiltre;
-import io.FactoryImageIcon;
-import io.ResizeImage;
+
 
 
 public class JListPane extends JScrollPane {
