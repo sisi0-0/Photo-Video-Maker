@@ -102,7 +102,10 @@ public class EditeurScenario extends JFrame implements MouseListener,ActionListe
 			ImageIcon image= ((JList<ImageIcon>)e.getSource()).getSelectedValue();
 			ImageData imagedata =listeImage.get(image);
 			
-			if(imagedata==null) return;
+			if(imagedata==null) {
+				System.out.println("imageData null");
+				return;
+			}
 			viewer.setImageData(imagedata);
 		}
 		
@@ -135,14 +138,16 @@ public class EditeurScenario extends JFrame implements MouseListener,ActionListe
         			BufferedImage imageviewer=null;
         			ImageData data;
         			if(listicon.containsKey(i.getName())) {
+        				System.out.println("dans liste");
         				imageicon=listicon.get(i.getName());
         				data=listeImage.get(imageicon);
         			}else {
            			 	imageicon=new ImageIcon(ResizeImage.resizeImageToBufferedImageOnWhiteBG(FactoryImageIcon.createImageIcon(i),200,100));
            			 	imageviewer=ResizeImage.resizeImageToBufferedImageOnWhiteBG(FactoryImageIcon.createImageIcon(i),(int)imageDimension.getWidth(),(int)imageDimension.getHeight());
            			 	data=new ImageData(imageviewer,i.getName());
-           			 	listeImage.put(imageicon, data);	
-        				
+           			 	System.out.println(imageicon);
+           			 	System.out.println(imageviewer);
+           			 	listeImage.put(imageicon, data);
         			}
         			
         			viewer.setImageData(data);
