@@ -13,9 +13,6 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.NumberFormatter;
 
-import io.FactoryImageIcon;
-import io.ResizeImage;
-
 
 public class ImageViewer extends JPanel {
 	private static final int PoliceSize=20;

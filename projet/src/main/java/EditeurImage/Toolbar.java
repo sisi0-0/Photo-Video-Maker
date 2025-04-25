@@ -9,6 +9,7 @@ import javax.swing.*;
 import javax.swing.colorchooser.ColorSelectionModel;
 
 import EditeurImage.Painting.DrawPane;
+import EditeurScenario.FactoryImageIcon;
 import io.*;
 
 public class Toolbar extends JPanel{

@@ -12,8 +12,7 @@ import java.util.concurrent.locks.ReentrantLock;
 
 import javax.swing.*;
 
-
-import io.FactoryImageIcon;
+import EditeurScenario.FactoryImageIcon;
 import io.ChargerFile.*;
 
 public class Visionneuse extends JFrame{

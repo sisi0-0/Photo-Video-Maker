@@ -10,9 +10,7 @@ import java.util.*;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 
-import io.ResizeImage;
 import io.ChargerFile.FiltreImage;
-import io.FactoryImageIcon;
 
 
 
@@ -61,7 +59,7 @@ public class EditeurScenario extends JFrame implements MouseListener,ActionListe
         
         this.setContentPane(sp);
         
-        this.add(listpane,JSplitPane.LEFT);
+        this.add(new JScrollPane(listpane),JSplitPane.LEFT);
 
         
         this.setVisible(true);
@@ -147,7 +145,7 @@ public class EditeurScenario extends JFrame implements MouseListener,ActionListe
            			 	data=new ImageData(imageviewer,i.getName());
            			 	System.out.println(imageicon);
            			 	System.out.println(imageviewer);
-           			 	listeImage.put(imageicon, data);
+           			 	listeImage.put(imageicon,data);
         			}
         			
         			viewer.setImageData(data);
