@@ -91,14 +91,10 @@ public class Toolbar extends JPanel{
 			
             if(t.name.equals("couleurChooser")) {
             	button.addActionListener((new ColorChooser(e ->
-        	    DrawPane.setFColor(((ColorSelectionModel) e.getSource()).getSelectedColor()), frame)));
+        	    DrawPane.setForegroundColor(((ColorSelectionModel) e.getSource()).getSelectedColor()), frame)));
             }else {
             	button.addActionListener(e->{t.action.run();});
             }
-			
-
-			
-			
 			bar.add(button);
 			if(t.extraComponent!=null) this.add(t.extraComponent);
 			
@@ -111,16 +107,10 @@ public class Toolbar extends JPanel{
 	public Toolbar(JFrame frame) {
 		this.setLayout(new BoxLayout(this,BoxLayout.Y_AXIS));
 	    this.add(bar);
-	    
-	    
-	   
-	    
 	    initToobar();
 	    JSlider sliderLineWidth=new JSlider(1,20,1);
 	    sliderLineWidth.setToolTipText("Epaisseur de ligne");
 	    sliderLineWidth.addChangeListener(e->{DrawPane.setLineWith((((JSlider) e.getSource()).getValue()));});
-
- 
 	    bar.add((sliderLineWidth));
 
 		

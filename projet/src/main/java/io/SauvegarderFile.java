@@ -31,16 +31,7 @@ public class SauvegarderFile implements Printable, ActionListener {
     @Override
     public int print(Graphics graphics, PageFormat pageFormat, int pageIndex) throws PrinterException {
 
-       /* double pageWidth = pageFormat.getWidth();
-        double pageHeight = pageFormat.getHeight();
-        double scaleX = 0;
-        double scaleY = 0;
-        if (bi.getWidth() > pageWidth || bi.getHeight() > pageHeight) {
-            scaleX = pageWidth / bi.getWidth();
-            scaleY = pageHeight / bi.getHeight();
-        }
-        
-*/
+ 
     	((Graphics2D)graphics).translate(pageFormat.getImageableX(), pageFormat.getImageableY()); // offset jump
     	((Graphics2D)graphics).drawImage(bi,scaling,null); // do the trick at 300 DPI
         double scale = 72.0f/300.0f;

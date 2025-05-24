@@ -78,8 +78,6 @@ public interface ResizeImage{
         Graphics2D g2d = resizedImage.createGraphics();
         g2d.drawImage(scaled,0,0,width,height,null);
         g2d.dispose();
-        
-
         return resizedImage;
     }
 	

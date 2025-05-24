@@ -9,57 +9,69 @@ import java.awt.event.*;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
-import javax.swing.colorchooser.ColorSelectionModel;
 import javax.swing.event.*;
+import javax.swing.undo.UndoManager;
 
-import io.*;
+import EditeurScenario.ResizeImage;
 
-import java.awt.geom.*;
 import java.awt.image.*;
 import java.io.File;
 import java.io.IOException;
-import java.net.URL;
+
+
 
 public class DrawPane extends JPanel implements MouseMotionListener, MouseListener{
 
-    private Point starPoint, currentPoint;
-
-    private Dimension dim;
+    private static boolean fillshape=false;
+    private static JMenuItem undo,redo;
 
     
-    private JFrame frame;
-    private Shape shape;
-    private static boolean fillshape=false;
-    private static int LineWidth;
+	private static int LineWidth;
     private static int gommeDim=10;
     private static boolean []ToolEn= {true,false,false,false};
     private static Color foregroundColor=Color.BLACK;
 
+
+	private Point starPoint, currentPoint;
+    private Dimension dim;
+    private Shape shape;
+    
+    
     private BufferedImage bi;
     private Graphics gi;
     
+    private UndoManager undoManager;
+
     
-   
-
-   
-
-    public DrawPane( int width, int height) {
+    
+    public DrawPane( int width, int height,UndoManager undoManager,JMenuItem redo ,JMenuItem undo) {
         super();
         
         setBackground(Color.white);
         dim = new Dimension(width, height);
         addMouseListener(this);
-        
-        
         this.setPreferredSize(dim);
+        this.undoManager=undoManager;
+        DrawPane.redo=redo;
+        DrawPane.undo=undo;
+       
+    }
+    
 
+    public DrawPane( int width, int height,UndoManager undoManager) {
+        super();
         
+        setBackground(Color.white);
+        dim = new Dimension(width, height);
+        addMouseListener(this);
+        this.setPreferredSize(dim);
+        this.undoManager=undoManager;
+       
 
     }
 
-    public DrawPane(File f)  {
-    	this(400,500);
-    	
+    public DrawPane(File f,UndoManager undoManager)  {
+    	this(400,500,undoManager);
     	try {
  			bi=ImageIO.read(f);
  		} catch (IOException e) {
@@ -111,6 +123,7 @@ public class DrawPane extends JPanel implements MouseMotionListener, MouseListen
         }
         g.drawImage(bi, 0, 0, null);
 
+        /* pour avoir des dessins de figures temporaires */
         if (shape != null) {
             Graphics2D gd2 = (Graphics2D) g;
             gd2.setStroke(new BasicStroke(LineWidth));
@@ -131,16 +144,19 @@ public class DrawPane extends JPanel implements MouseMotionListener, MouseListen
     public void mouseDragged(MouseEvent e) {
         currentPoint = e.getPoint();
     	gi.setColor(foregroundColor);
-
+    	// crayon
         if (ToolEn[0]) {
             ((Graphics2D)gi).setStroke(new BasicStroke(LineWidth));
             gi.drawLine(starPoint.x, starPoint.y, currentPoint.x, currentPoint.y);
             starPoint = e.getPoint();
+        //GOMME
         }else if (ToolEn[1]) {
             gi.setColor(Color.white);
             gi.fillRect(currentPoint.x, currentPoint.y, gommeDim ,gommeDim );
+        //Cercle 
         } else if (ToolEn[2]) {
             this.shape = CreerForme.creerCercle(starPoint, currentPoint);
+       // Rectangle
         } else {
             this.shape = CreerForme.creerRectangle(starPoint, currentPoint);
         }
@@ -162,19 +178,24 @@ public class DrawPane extends JPanel implements MouseMotionListener, MouseListen
 
     @Override
     public void mouseReleased(MouseEvent e) {
+    	BufferedImage oldimg=copieImage(bi);
         if (shape != null) {
             Graphics2D g2d = (Graphics2D) gi;
+            
             g2d.draw(shape);
             if(fillshape){
                 g2d.fill(shape);
             }
             repaint();
         }
+        BufferedImage newimg=copieImage(bi);
+        undoManager.addEdit(new ImageEdit(this,oldimg,newimg));
+        updateItems();
+        
         starPoint = null;
         currentPoint = null;
         shape = null;
         removeMouseMotionListener(this);
-
     }
 
     @Override
@@ -194,8 +215,7 @@ public class DrawPane extends JPanel implements MouseMotionListener, MouseListen
     	return( e->{
 	            gommeDim=((JSlider)e.getSource()).getValue();
 	        });
-	        
-	    
+
     }
     
     public static void setFill() {
@@ -204,8 +224,6 @@ public class DrawPane extends JPanel implements MouseMotionListener, MouseListen
     public static void setnotFill() {
     	fillshape=false;
     }
-    
-   
     
     public static void toolSet(int ind) {
     	for(int i=0;i<4;i++ ){
@@ -224,14 +242,79 @@ public class DrawPane extends JPanel implements MouseMotionListener, MouseListen
     	
     }
     
-    public static void setFColor(Color c){
-    	foregroundColor =c;
-    	
-    }
-    public static Color getFClor(){
-    	return foregroundColor;
-    	
+    
    
+    public static void setToolEn(boolean []tab) {
+    	for(int i=0;i<tab.length;i++) {
+    		ToolEn[i]=tab[i];
+    	}
     }
+    public static void setFillshape(boolean fillshape) {
+		DrawPane.fillshape = fillshape;
+	}
+
+	public static void setLineWidth(int lineWidth) {
+		LineWidth = lineWidth;
+	}
+
+	public static void setGommeDim(int gommeDim) {
+		DrawPane.gommeDim = gommeDim;
+	}
+
+	public static void setForegroundColor(Color foregroundColor) {
+		DrawPane.foregroundColor = foregroundColor;
+	}
+
+	public void setStarPoint(Point starPoint) {
+		this.starPoint = starPoint;
+	}
+
+	public void setCurrentPoint(Point currentPoint) {
+		this.currentPoint = currentPoint;
+	}
+
+	public void setDim(Dimension dim) {
+		this.dim = dim;
+	}
+
+	public void setShape(Shape shape) {
+		this.shape = shape;
+	}
+
+	public void setBi(BufferedImage bi) {
+		this.bi = bi;
+		this.gi=bi.getGraphics();
+		this.repaint();
+		
+	}
+	
+
+    public static Color getForegroundColor() {
+		return foregroundColor;
+	}
+    
+	
+	
+	public static BufferedImage copieImage(BufferedImage source) {
+    	BufferedImage img=new BufferedImage(source.getWidth(),source.getHeight(),source.getType());
+    	Graphics2D g2d=img.createGraphics();
+    	g2d.drawImage(source,0,0,null);
+    	g2d.dispose();
+    	return img;
+    }
+	public UndoManager getUndoManager() {
+		return undoManager;
+	}
+	public  void updateItems() {
+		redo.setEnabled(undoManager.canRedo());
+    	undo.setEnabled(undoManager.canUndo());
+		
+	}
+	
+	
+
+	
+
+    
 
 }

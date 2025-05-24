@@ -5,9 +5,11 @@ import java.io.File;
 
 import javax.swing.JFileChooser;
 import javax.swing.JFrame;
+import javax.swing.JMenuItem;
 import javax.swing.JScrollPane;
 import javax.swing.JTabbedPane;
 import javax.swing.filechooser.FileFilter;
+import javax.swing.undo.UndoManager;
 
 import EditeurImage.EditeurImage;
 import EditeurImage.Painting.*;
@@ -28,31 +30,19 @@ public class ChargerFile  {
 
         @Override
         public boolean accept(File f) {
+     
             return f.isDirectory() || f.getName().endsWith(".peg")
                     || f.getName().endsWith(".png") || f.getName().endsWith(".gif") ||
-                    f.getName().endsWith(".bmp") || f.getName().endsWith(".wbmp");
+                    f.getName().endsWith(".bmp") || f.getName().endsWith(".wbmp") ||
+                    f.getName().endsWith(".jpg");
         }
 
         @Override
         public String getDescription() {
-            return "files extension :peg, png, gif,bmp, wbmp";
+            return "files extension :peg, png, gif,bmp, wbmp,jpg";
         }
     }
     
-    public static class FiltreText extends FileFilter {
-
-        @Override
-        public boolean accept(File f) {
-            return f.isDirectory() || f.getName().endsWith(".peg")
-                    || f.getName().endsWith(".png") || f.getName().endsWith(".gif") ||
-                    f.getName().endsWith(".bmp") || f.getName().endsWith(".wbmp");
-        }
-
-        @Override
-        public String getDescription() {
-            return "files extension :peg, png, gif,bmp, wbmp";
-        }
-    }
     
     public static class FiltreDirectory extends FileFilter{
     	@Override
@@ -88,7 +78,7 @@ public class ChargerFile  {
     		            
     		            for (File i : fc.getSelectedFiles()) {
     		                if(i.exists()) {
-    		                	pane.addTab(i.getName(), new JScrollPane(new DrawPane(i)));
+    		                	pane.addTab(i.getName(), new JScrollPane(new DrawPane(i,new UndoManager())));
     		                }
     		                
     		            }

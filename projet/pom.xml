@@ -6,7 +6,7 @@
 
     <groupId>1</groupId>
     <artifactId>1</artifactId>
-    <version>Visionneuse</version>
+    <version>EditeurImage</version>
 
     <build>
         <plugins>
@@ -31,7 +31,7 @@
                     <archive>
                         <manifest>
                             <addClasspath>true</addClasspath>
-                            <mainClass>Visionneuse.Visionneuse</mainClass>
+                            <mainClass>EditeurImage.EditeurImage</mainClass>
                         </manifest>
                     </archive>
                 </configuration>

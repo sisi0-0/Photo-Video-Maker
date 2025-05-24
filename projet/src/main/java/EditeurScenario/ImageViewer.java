@@ -3,11 +3,8 @@ package EditeurScenario;
 import java.awt.*;
 
 import java.awt.event.*;
-import java.awt.image.*;
-import java.io.*;
 import java.text.*;
 
-import javax.imageio.ImageIO;
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
@@ -125,7 +122,7 @@ public class ImageViewer extends JPanel {
 		panel.add(timelabel);
 		
 		panel.add(time);
-		this.setPreferredSize(EditeurScenario.imageDimension);
+		this.setPreferredSize(Film.imageDimension);
 		return panel;
 		
 	}
@@ -167,11 +164,7 @@ public class ImageViewer extends JPanel {
 		}
 	}
 
-	
-	
 
-	
-	
 	
 	public void setImageData(ImageData data) {
 		this.data=data;

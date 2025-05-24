@@ -19,7 +19,7 @@ public class ColorChooser implements ActionListener {
 
         @Override
         public void actionPerformed(ActionEvent e) {
-            JColorChooser jc = new JColorChooser(DrawPane.getFClor());
+            JColorChooser jc = new JColorChooser(DrawPane.getForegroundColor());
            
             JDialog d = new JDialog(frame);
             d.getContentPane().add(jc);

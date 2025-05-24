@@ -1,24 +1,21 @@
 package Visionneuse;
 
 import java.awt.BorderLayout;
-import java.awt.Dimension;
-import java.awt.Graphics;
+
 import java.awt.Image;
-import java.util.ArrayList;
-import java.util.HashMap;
+
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.BlockingQueue;
-import java.util.concurrent.locks.Condition;
-import java.util.concurrent.locks.ReentrantLock;
+
 
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.JSlider;
 import javax.swing.SwingWorker;
 
 import EditeurScenario.EditeurScenario;
+import EditeurScenario.Film;
 
 
 
@@ -33,7 +30,7 @@ public class ImagePanel extends JPanel{
 	public ImagePanel(BlockingQueue<Optional<Image>> queue) {
 		this.images=queue;
 		this.add(label,BorderLayout.CENTER);
-		this.setPreferredSize(EditeurScenario.imageDimension);
+		this.setPreferredSize(Film.imageDimension);
 		
 	}
 	

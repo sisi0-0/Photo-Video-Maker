@@ -5,7 +5,7 @@ import java.awt.event.*;
 import java.awt.image.BufferedImage;
 import java.io.*;
 import java.util.*;
-
+import java.util.Map.Entry;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -16,14 +16,11 @@ import io.ChargerFile.FiltreImage;
 
 public class EditeurScenario extends JFrame implements MouseListener,ActionListener{
 	
-	private String projectname;
 	private JListPane listpane;
 	private ImageViewer viewer;
-	private HashMap<ImageIcon,ImageData>listeImage=new HashMap<>();
-	private HashMap<String, ImageIcon> listicon=new HashMap<>(); 
-	public static final Dimension imageDimension=new Dimension(1280,720);
+	private Film projet;
 	public EditeurScenario(String name) {
-		projectname=name;
+		projet=new Film(name);
 		viewer=new ImageViewer(this);
 		listpane=new JListPane(this);
 		
@@ -41,7 +38,7 @@ public class EditeurScenario extends JFrame implements MouseListener,ActionListe
         JMenuItem i2=new JMenuItem(menu.getString("Sauvegarder"),KeyEvent.VK_S);
         i2.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_S, InputEvent.CTRL_DOWN_MASK));
         i2.addActionListener(e->{
-        	CreateFilm.createFilm(getDatas(), name);
+        	projet.createFilm(listpane, name);
         });
         
         menu1.add(i2);
@@ -59,7 +56,7 @@ public class EditeurScenario extends JFrame implements MouseListener,ActionListe
         
         this.setContentPane(sp);
         
-        this.add(new JScrollPane(listpane),JSplitPane.LEFT);
+        this.add(listpane,JSplitPane.LEFT);
 
         
         this.setVisible(true);
@@ -98,7 +95,8 @@ public class EditeurScenario extends JFrame implements MouseListener,ActionListe
 	public void mouseClicked(MouseEvent e) {
 		if(e.getSource() instanceof JList) {
 			ImageIcon image= ((JList<ImageIcon>)e.getSource()).getSelectedValue();
-			ImageData imagedata =listeImage.get(image);
+			ImageData imagedata =projet.getImage(image);
+			System.out.println(image);
 			
 			if(imagedata==null) {
 				System.out.println("imageData null");
@@ -132,26 +130,9 @@ public class EditeurScenario extends JFrame implements MouseListener,ActionListe
         if (res == JFileChooser.APPROVE_OPTION) {
         	for(File i:fc.getSelectedFiles()) {
         		if(i.exists()) {
-        			ImageIcon imageicon=null;
-        			BufferedImage imageviewer=null;
-        			ImageData data;
-        			if(listicon.containsKey(i.getName())) {
-        				System.out.println("dans liste");
-        				imageicon=listicon.get(i.getName());
-        				data=listeImage.get(imageicon);
-        			}else {
-           			 	imageicon=new ImageIcon(ResizeImage.resizeImageToBufferedImageOnWhiteBG(FactoryImageIcon.createImageIcon(i),200,100));
-           			 	imageviewer=ResizeImage.resizeImageToBufferedImageOnWhiteBG(FactoryImageIcon.createImageIcon(i),(int)imageDimension.getWidth(),(int)imageDimension.getHeight());
-           			 	data=new ImageData(imageviewer,i.getName());
-           			 	System.out.println(imageicon);
-           			 	System.out.println(imageviewer);
-           			 	listeImage.put(imageicon,data);
-        			}
-        			
-        			viewer.setImageData(data);
-        			listpane.addImageIcon(imageicon);
-        			
-        			
+        			Entry<ImageIcon,ImageData> info=projet.getImageDataOrCreate(i);
+        			viewer.setImageData(info.getValue());
+        			listpane.addImageIcon(info.getKey());
         		}
         		
         	}
@@ -161,23 +142,7 @@ public class EditeurScenario extends JFrame implements MouseListener,ActionListe
 		
 	}
 	
-	private ArrayList<ImageData> getDatas(){
-		DefaultListModel<ImageIcon> listemodel=listpane.getModel();
-		ArrayList<ImageData> list=new ArrayList<>();
-		for(int i=0;i<listemodel.size();i++) {
-			list.add(i,listeImage.get(listemodel.get(i)));
-		}
-		return list;
-	}
 	
-	
-	
-
-
-
-
-
-
 	
 	
 }

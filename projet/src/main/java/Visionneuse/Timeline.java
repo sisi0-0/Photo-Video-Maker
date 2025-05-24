@@ -42,7 +42,6 @@ public class Timeline extends JSlider {
 			totaltimes+=times[i];
 			
 		}
-		System.out.println(List.of(timeline));
 
 		this.setMinimum(0);
 		this.setValue(0);
@@ -50,6 +49,7 @@ public class Timeline extends JSlider {
 		this.setPaintTicks(true);
 		this.setPaintLabels(true);
 		this.setMinorTickSpacing(1);
+		
 		
 		
 	}
@@ -156,10 +156,6 @@ public class Timeline extends JSlider {
 	}
 	
 
-
-
-	
-	
 	public void waitIfStop() {
 		stoplock.lock();
 		
@@ -187,6 +183,7 @@ public class Timeline extends JSlider {
 	
 	public void x0_5() {
 		this.addvaleur=Math.max(addvaleur/2, 1);
+		/* vitesse est le temps de sleep , plus c'est elevé plus ça va etre lent*/
 		this.vitesse*=2;
 	}
 	
@@ -201,7 +198,6 @@ public class Timeline extends JSlider {
 		currenttime=Math.min(currenttime+100, totaltimes);
 		timelock.unlock();
 
-		
 	}
 	
 	public void ralentir() {

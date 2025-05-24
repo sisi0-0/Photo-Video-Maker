@@ -12,10 +12,14 @@ import javax.swing.*;
 
 public class JListPane extends JScrollPane {
 	private DefaultListModel<ImageIcon> listeModel=new DefaultListModel<>();
+	private JList<ImageIcon> list;
 	
 	private class ImageTransfer extends TransferHandler{
 		private int draggedIndex = -1;
-		private final DataFlavor imageIconFlavor = new DataFlavor(ImageIcon.class, "ImageIcon");
+		private final DataFlavor imageIconFlavor = new DataFlavor(
+			    DataFlavor.javaJVMLocalObjectMimeType + ";class=javax.swing.ImageIcon",
+			    "ImageIcon"
+			);
 
 
 		@Override
@@ -71,7 +75,7 @@ public class JListPane extends JScrollPane {
                 JList<ImageIcon> list = (JList<ImageIcon>) info.getComponent();
                 DefaultListModel model = (DefaultListModel) list.getModel();
                 ImageIcon draggedValue = (ImageIcon) info.getTransferable().getTransferData(imageIconFlavor);
-
+                
                 // Supprime l'élément de son ancienne position
                 if (draggedIndex >= 0 && draggedIndex < model.getSize()) {
                     model.remove(draggedIndex);
@@ -88,6 +92,7 @@ public class JListPane extends JScrollPane {
                 	
                 }
 
+
                 
                 return true;
 
@@ -103,8 +108,8 @@ public class JListPane extends JScrollPane {
 	
 	
 	public JListPane(EditeurScenario frame) {
-		JList<ImageIcon> list=new JList<>(listeModel);
-		list.setPreferredSize(new Dimension(100,800));
+		list=new JList<>(listeModel);
+		list.setPreferredSize(new Dimension(200,800));
 		list.setTransferHandler(new ImageTransfer());
 		list.setDragEnabled(true);
 		list.addMouseListener(frame);
@@ -126,14 +131,16 @@ public class JListPane extends JScrollPane {
 		
 		
 		this.setViewportView(list);
-		this.setPreferredSize(new Dimension(150,800));
+		this.setPreferredSize(new Dimension(200,800));
 	}
 	
 	
 	public void addImageIcon(ImageIcon image) {
 		if(image==null) return;
-		
+		System.out.println("addImageIcon");
 		listeModel.addElement(image);
+		list.setPreferredSize(new Dimension(Film.iconDimension.width,listeModel.getSize()*Film.iconDimension.height));
+		
 		repaint();
 	}
 	
