@@ -21,7 +21,7 @@ import javax.swing.ImageIcon;
 
 public class Film {
 	
-	private String projectname;
+	public final String projectname;
 	
 	private HashMap<ImageIcon,ImageData>listeImage=new HashMap<>();
 	private HashMap<String, ImageIcon> listicon=new HashMap<>(); 
@@ -115,31 +115,35 @@ public class Film {
 	}
 	
 	public Entry<ImageIcon,ImageData> getImageDataOrCreate(File i) {
-		ImageIcon imageicon=null;
+		ImageIcon imageicon=new ImageIcon(ResizeImage.resizeImageToBufferedImageOnWhiteBG(FactoryImageIcon.createImageIcon(i),200,100));
 		BufferedImage imageviewer=null;
-		ImageData data;	
+		ImageData data=null;	
 		if(listicon.containsKey(i.getName())) {
-			imageicon=listicon.get(i.getName());
-			data=listeImage.get(imageicon);
+			ImageIcon icon=listicon.get(i.getName());
+			ImageData olddata=listeImage.get(icon);
+			data=new ImageData(olddata.getImage(),i.getName());
 		}else {
-			imageicon=new ImageIcon(ResizeImage.resizeImageToBufferedImageOnWhiteBG(FactoryImageIcon.createImageIcon(i),200,100));
 			imageviewer=ResizeImage.resizeImageToBufferedImageOnWhiteBG(FactoryImageIcon.createImageIcon(i),(int)imageDimension.getWidth(),(int)imageDimension.getHeight());
 			data=new ImageData(imageviewer,i.getName());
-			 	
-			listeImage.put(imageicon,data);
+			listicon.put(i.getName(), imageicon);
+			
 		}
+		listeImage.put(imageicon,data);
+		
 		return new AbstractMap.SimpleEntry<>(imageicon,data);
 		
 	}
 	
-	public boolean readAFilmProject(File i) {
+	public boolean readAFilmProject(File i,JListPane pane,ImageViewer image) {
 		
 		ArrayList<String> imagesnames = new ArrayList<>();
 		ArrayList<Integer> times = new ArrayList<>();
 		
 		if(i.isDirectory()) {
 			File scenario=getScenario(i.listFiles());
-			if(scenario==null) return false;
+			if(scenario==null) {
+				return false;
+			}
 			try (BufferedReader reader = new BufferedReader(new FileReader(scenario))) {
 				String ligne;
 				while ((ligne = reader.readLine()) != null) {
@@ -160,17 +164,18 @@ public class Film {
 			} catch (IOException e) {
 				e.printStackTrace();
 			}
-			if(isFilmCorrupt(i.listFiles(),imagesnames,times)) {
+			if(isFilmCorrupt(i.listFiles(),imagesnames,times,pane,image)) {
 				return false;
 			}
 			return true;
 		}else {
+
 			return false;
 		}
 		
 		
 	}
-	private boolean isFilmCorrupt(File[] files, ArrayList<String> imagesname,ArrayList<Integer> times) {
+	private boolean isFilmCorrupt(File[] files, ArrayList<String> imagesname,ArrayList<Integer> times,JListPane listpane,ImageViewer imagev) {
 		HashMap<String, File> filesexist = new HashMap<>();
 		for (File f : files) {
 			filesexist.put(f.getName(), f);
@@ -182,12 +187,11 @@ public class Film {
 			if (f == null) {
 				return true;
 			}
-			ImageIcon icon=new ImageIcon(f.getAbsolutePath());
-			listicon.put(name,icon);
-			BufferedImage imageviewer=ResizeImage.resizeImageToBufferedImageOnWhiteBG(FactoryImageIcon.createImageIcon(f),(int)imageDimension.getWidth(),(int)imageDimension.getHeight());
-			ImageData data=new ImageData(imageviewer,f.getName());
-			data.setTime(times.get(i));
-			listeImage.put(icon, data);
+			Entry<ImageIcon,ImageData> resul=getImageDataOrCreate(f);
+			
+			resul.getValue().setTime(times.get(i));
+			imagev.setImageData(resul.getValue());
+			listpane.addImageIcon(resul.getKey());
 			i++;
 		}
 		return false;
@@ -202,5 +206,7 @@ public class Film {
 		}
 		return null;
 	}
+	
+	
 
 }

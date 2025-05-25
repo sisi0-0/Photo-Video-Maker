@@ -95,8 +95,8 @@ public class ImageViewer extends JPanel {
         formatter.setValueClass(Integer.class);
         formatter.setAllowsInvalid(false); 
         formatter.setMinimum(0); 
-        formatter.setMaximum(9999); 
-        JLabel timelabel=new JLabel("Temps :");
+        formatter.setMaximum(99999); 
+        JLabel timelabel=new JLabel("Temps (ms):");
         timelabel.setFont(font);
 		time=new JFormattedTextField(formatter);
 		time.setColumns(4);

@@ -137,7 +137,6 @@ public class JListPane extends JScrollPane {
 	
 	public void addImageIcon(ImageIcon image) {
 		if(image==null) return;
-		System.out.println("addImageIcon");
 		listeModel.addElement(image);
 		list.setPreferredSize(new Dimension(Film.iconDimension.width,listeModel.getSize()*Film.iconDimension.height));
 		

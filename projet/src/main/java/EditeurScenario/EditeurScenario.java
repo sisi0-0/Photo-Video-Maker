@@ -19,8 +19,26 @@ public class EditeurScenario extends JFrame implements MouseListener,ActionListe
 	private JListPane listpane;
 	private ImageViewer viewer;
 	private Film projet;
+	
+	public EditeurScenario(File f) {
+		projet=new Film(f.getName());
+		init();
+		if(!projet.readAFilmProject(f, listpane, viewer)) {
+			this.dispose();
+			JOptionPane.showMessageDialog(null, "Ce n'est pas un film");
+		}
+		
+		
+	}
 	public EditeurScenario(String name) {
 		projet=new Film(name);
+		init();
+		
+		
+		
+	}
+	
+	private void init() {
 		viewer=new ImageViewer(this);
 		listpane=new JListPane(this);
 		
@@ -38,7 +56,7 @@ public class EditeurScenario extends JFrame implements MouseListener,ActionListe
         JMenuItem i2=new JMenuItem(menu.getString("Sauvegarder"),KeyEvent.VK_S);
         i2.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_S, InputEvent.CTRL_DOWN_MASK));
         i2.addActionListener(e->{
-        	projet.createFilm(listpane, name);
+        	projet.createFilm(listpane, projet.projectname);
         });
         
         menu1.add(i2);
@@ -73,19 +91,16 @@ public class EditeurScenario extends JFrame implements MouseListener,ActionListe
 	                public void run() {
 	                	File file;
 	                	String projectName;
-	                	do {
-	                		projectName = JOptionPane.showInputDialog(null, "ProjectName :", JOptionPane.PLAIN_MESSAGE);
-		                    if(projectName==null || projectName.length()==0) System.exit(0);
-		                    file=new File(projectName);
-		                    if(!file.mkdir()) {
-		                    	JOptionPane.showMessageDialog(null, "Projet existe déja");
-		                    }else {
-		                    	break;
-		                    }
-	                		
-	                	}while(true);
-	                    
-	                    new EditeurScenario(projectName);
+	                	
+	                	projectName = JOptionPane.showInputDialog(null, "ProjectName :", JOptionPane.PLAIN_MESSAGE);
+		                if(projectName==null || projectName.length()==0) System.exit(0);
+		                file=new File(projectName);
+		                if(!file.mkdir()) {
+		                  new EditeurScenario(file);
+		                }else {
+		                    new EditeurScenario(projectName);
+		                }
+
 	                }
 	            } );
 	}
@@ -96,7 +111,6 @@ public class EditeurScenario extends JFrame implements MouseListener,ActionListe
 		if(e.getSource() instanceof JList) {
 			ImageIcon image= ((JList<ImageIcon>)e.getSource()).getSelectedValue();
 			ImageData imagedata =projet.getImage(image);
-			System.out.println(image);
 			
 			if(imagedata==null) {
 				System.out.println("imageData null");
